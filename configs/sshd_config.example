@@ -1,0 +1,48 @@
+# SSH server hardening example
+# Author: Cole Scott
+# Validate with: sudo sshd -t
+# Keep an existing session open before reloading sshd.
+
+Port 22
+AddressFamily inet
+ListenAddress 0.0.0.0
+
+Protocol 2
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_rsa_key
+
+# Cryptographic policy
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
+
+# Authentication
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+PermitEmptyPasswords no
+MaxAuthTries 3
+MaxSessions 4
+LoginGraceTime 30
+UsePAM yes
+
+# Authorization
+AllowUsers netadmin
+AllowGroups netops
+DenyUsers root
+
+# Session hardening
+X11Forwarding no
+AllowTcpForwarding no
+AllowAgentForwarding no
+PermitTunnel no
+ClientAliveInterval 300
+ClientAliveCountMax 2
+Banner /etc/ssh/banner
+LogLevel VERBOSE
+
+# Optional: restrict source networks at the host firewall as well.
+# iptables -A INPUT -p tcp --dport 22 -s 10.20.99.0/24 -j ACCEPT
+# iptables -A INPUT -p tcp --dport 22 -j DROP

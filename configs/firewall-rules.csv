@@ -1,0 +1,13 @@
+rule,source,destination,service,action,log,purpose
+10,NET_USERS,Internet,"TCP 80, 443",allow,yes,Web access
+11,NET_USERS,NET_SERVERS,"TCP 53, 88, 389, 445; UDP 53, 123",allow,yes,"DNS, auth, file, time"
+12,NET_USERS,NET_VOICE,Any,deny,yes,Keep user and voice separated
+20,NET_VOICE,NET_SERVERS,"UDP 53, 123; TCP 80, 443",allow,yes,Phone boot and management
+21,NET_VOICE,Internet,"UDP 5060, 5061; RTP range",allow,yes,SIP and media
+30,NET_SERVERS,Internet,TCP 443,allow,yes,Vendor updates and APIs
+31,NET_SERVERS,Internet,Any,deny,yes,Default server egress deny
+40,NET_GUEST,Internet,"TCP 80, 443; UDP 53",allow,yes,Guest web access
+41,NET_GUEST,NET_RFC1918,Any,deny,yes,Guest isolation
+50,NET_MGMT,Infrastructure,"TCP 22, 443",allow,yes,Admin access from jump host
+51,NET_MGMT,Internet,Any,deny,yes,Management plane egress deny
+90,Any,Any,Any,deny,yes,Explicit default deny
